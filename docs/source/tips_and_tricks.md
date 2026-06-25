@@ -14,4 +14,10 @@ rm -rf $ROOT/tmp/snapws/*
 itksnap-wt -i <path_to_workspace>/<workspace>.itksnap -a $ROOT/tmp/snapws/<workspace>.itksnap
 ```
 
-You can now use Cyberduck or Filezilla to download the folder `$ROOT/tmp/snapws` and open the workspace locally. 
+You can now use Cyberduck or Filezilla to download the folder `$ROOT/tmp/snapws` and open the workspace locally.
+
+## Running multiple cases
+Most stages of the pipeline can run for multiple cases at once, similar to: 
+```sh
+./recon.sh recon_histo_all `case_ID|case_ID2`
+```
