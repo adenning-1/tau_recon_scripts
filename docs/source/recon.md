@@ -44,7 +44,7 @@ First, create a workspace to perform manual registration.
 ./copy_input.sh setup_manual_mri_regs HNL-56-21
 ```
 
-This will create a workspace `$ROOT/input/HNL-56-21/HNL-56-21_hires_to_mold.itksnap` that you can open and perform registration with. Open this workspace in ITK-SNAP (see {ref}`helpful hint <workspace-to-local>`) and perform registration. Then save the resulting affine matrix file to `manual/HNL-56-21/hires_to_mold/HNL-56-21_mri_hires_to_mold_affine.mat`.
+This will create a workspace `$ROOT/manual/HNL-56-21/HNL-56-21_hires_to_mold.itksnap` that you can open and perform registration with. Open this workspace in ITK-SNAP (see {ref}`helpful hint <workspace-to-local>`) and perform registration. Then save the resulting affine matrix file to `manual/HNL-56-21/hires_to_mold/HNL-56-21_mri_hires_to_mold_affine.mat`.
 
 ![](img/figure_7t_97_reg.png)
 
@@ -140,7 +140,7 @@ Open the workspace `$ROOT/manual/HNL-56-21/bfdc_to_mold/HNL-56-21_mri_bfdc_to_mo
 
 Carefully match up each blockface image to the MRI:
   * The blockface-derived images for each block need to be roughly aligned with the mold MRI image. 
-  * The images should already be correctly aligned in the longitudinal (z) dimension, but they may need to be shifted to align better with the slits in the mold.
+  * The images should already be correctly aligned in the longitudinal (z) dimension, but they may need to be shifted to align better with the slits in the mold so that each piece of tissue starts and ends in a slit. 
     * If the blockface images appear flipped, you may need to rerun `match_blockface_to_mri_initial_all` command with explicit flip value (1, or -1) set in `$ROOT/manifest/moldmri_src.txt`
   * Use ITK-SNAP registration mode (selecting each block in turn)
     * Move around in z so that the ends of the block line up with slits (never perfect, helps to set z translation to integer values, usually divisible by 2)
@@ -194,7 +194,7 @@ Run this step using the command below. It will take 1-2 hours to complete.
 ./recon.sh recon_histo_all HNL-56-21
 ```
 
-The script will generate QC screenshots in `work/<specimen>/qc/nissl_to_mri`, like the ones below. The left panel shows the MRI image with some extracted edges; the second panel shows the defomed NISSL image, the third panel shows the affine-registered NISSL image, and the last panel shows annotations used for measuring registratino performance, if available.
+The script will generate QC screenshots in `work/<specimen>/qc/nissl_to_mri`, like the ones below. The left panel shows the MRI image with some extracted edges; the second panel shows the defomed NISSL image, the third panel shows the affine-registered NISSL image, and the last panel shows annotations used for measuring registration performance, if available.
 
 ![An example of a QC image](img/nissl_recon_qc.png)
 
